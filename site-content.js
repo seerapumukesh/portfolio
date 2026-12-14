@@ -55,14 +55,14 @@ window.PORTFOLIO_WORK = [
     evidence: 'Professional experience · Generalized architecture; no client datasets or source code are shared.'
   },
   {
-    id: 'lakehouse', url: 'projects/lakehouse.html', category: 'engineering', number: '04', label: 'Cloud modernization · Azure',
-    title: 'A lakehouse built for consistent analytics.',
+    id: 'lakehouse', url: 'projects/lakehouse.html', category: 'engineering', number: '04', label: 'Architecture study · Azure Databricks',
+    title: 'Designing a lakehouse for consistent analytics.',
     summary: 'A layered data foundation that turns raw operational records into conformed datasets for BI and data science.',
     metric: '3', metricLabel: 'layers: Bronze, Silver, Gold',
     stack: ['Databricks', 'Delta Lake', 'PySpark', 'ADF'],
     question: 'How do you replace duplicated ETL jobs with a data foundation that teams can reuse?',
-    approach: 'I designed a medallion lakehouse on ADLS Gen2 and Delta Lake, with ADF orchestration and Databricks transformations. CDC, SCD Type 2, and quality checks preserve history and standardize data before it reaches reporting.',
-    result: 'Reusable ingestion and replayable pipeline runs, with immutable raw data and reconciliation before watermarks advance.',
-    evidence: 'Professional experience · Generalized implementation summary.'
+    approach: 'This reference design uses ADLS Gen2 and Delta Lake, ADF orchestration, Databricks transformations, CDC, SCD Type 2 and quality gates.',
+    result: 'Intended outcome: reusable ingestion, replayable pipelines and validated data before publication. The design has not been execution-tested.',
+    evidence: 'Illustrative reference architecture · Not claimed as completed employer work.'
   }
 ];
