@@ -33,18 +33,12 @@ const PROJECTS = [
     stack: ["AWS", "Amazon Redshift", "Apache Airflow", "Amazon Kinesis", "Spark on EMR", "PostgreSQL (RDS)", "DynamoDB"]
   },
   {
-    name: "Enterprise Lakehouse Modernization",
-    year: "2022 — 2023",
-    status: "Production",
-    highlights: [
-      "Designed a medallion lakehouse (Bronze/Silver/Gold) on Azure Data Lake Storage Gen2 and Delta Lake to replace duplicated, point-to-point ETL jobs",
-      "Used Azure Data Factory for batch orchestration and Databricks (PySpark/Spark SQL) for scalable transformation",
-      "Streamed selected real-time events through Kafka into Delta tables via Structured Streaming",
-      "Applied CDC, SCD Type 2, and data-quality rules in the Silver layer to produce trusted, conformed datasets for BI and data science",
-      "Made every run idempotent and replayable — immutable raw data, run IDs, Delta MERGE, and reconciliation before watermarks advanced"
-    ],
-    outcomes: ["Unified batch + streaming platform", "Reusable metadata-driven ingestion", "Idempotent, replayable pipeline runs"],
-    stack: ["Azure Databricks", "Delta Lake", "Azure Data Factory", "ADLS Gen2", "Kafka", "PySpark", "Unity Catalog"]
+    name: "Enterprise Lakehouse Reference Design",
+    year: "Architecture study",
+    status: "Reference design",
+    highlights: ["Proposed ADLS Gen2 and Delta Lake medallion layers", "ADF orchestration and Databricks processing", "Design for CDC, history, validation and safe replay"],
+    outcomes: ["Design goals, not measured production outcomes"],
+    stack: ["Azure Databricks","Delta Lake","Azure Data Factory","ADLS Gen2","PySpark","Unity Catalog"]
   },
   {
     name: "Real-Time Fraud Detection & Decisioning Platform",
@@ -62,6 +56,7 @@ const PROJECTS = [
 ];
 
 const ARTICLES = [
+  {title:"One Business Problem, Four Data Architectures",excerpt:"Interactive comparison of Talend, Azure + Snowflake, Databricks and AWS, including trade-offs and production recovery.",date:"2026-12-01",tag:"Architecture · Interactive",url:"https://mukesh-seerapu-portfolio.vercel.app/blog/four-data-architectures"},
   {
     title: "Designing Slowly Changing Dimensions that survive an audit",
     excerpt:
