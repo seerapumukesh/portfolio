@@ -23,55 +23,7 @@
 
 <main id="main" class="article-detail">
   <a href="../index.html#projects" class="back-link">&#8592; Back to all work</a>
-  <span class="blog-tag">Cloud modernization · Azure</span>
-  <h1>A lakehouse built for consistent analytics</h1>
-  <p class="article-meta">Mukesh Seerapu</p>
-
-  <div class="prose">
-    <p>
-      The data estate this replaced was a familiar shape: duplicated,
-      point-to-point ETL jobs, each built to serve one downstream need, with
-      no shared layer underneath them. Adding a new source usually meant a new
-      notebook and a new pipeline, copy-pasted from whichever one was closest.
-      That approach scales until it very suddenly doesn't.
-    </p>
-
-    <h2>What I built</h2>
-    <p>
-      I designed a medallion lakehouse — Bronze, Silver, Gold — on Azure Data
-      Lake Storage Gen2 and Delta Lake. Azure Data Factory handled batch
-      orchestration, Databricks (PySpark and Spark SQL) handled transformation
-      at scale, and selected real-time events streamed directly into Delta
-      tables through Structured Streaming, so batch and streaming data lived
-      on the same platform instead of two separate ones. A metadata-driven
-      ingestion framework meant a new source was configuration, not a new
-      notebook written from scratch.
-    </p>
-
-    <h2>Trusted data, not just moved data</h2>
-    <p>
-      The Silver layer is where raw data became something usable — CDC, SCD
-      Type 2 history, and data-quality rules applied there turned fragmented
-      Bronze data into conformed datasets that BI and data science could both
-      build on without redoing the same cleanup work twice. Every run was
-      designed to be idempotent and replayable: immutable raw data, run IDs,
-      Delta MERGE instead of blind inserts, and reconciliation gating before a
-      watermark advanced — a rerun after a failure couldn't silently
-      duplicate or lose anything.
-    </p>
-
-    <h2>The result</h2>
-    <p>
-      A single platform for batch and streaming data, reusable ingestion that
-      didn't require new code for every new source, and pipeline runs that
-      were safe to retry — replacing a growing pile of one-off ETL jobs with
-      a foundation that could actually keep scaling.
-    </p>
-
-    <div class="tags"><span>Azure Databricks</span><span>Delta Lake</span><span>Azure Data Factory</span><span>ADLS Gen2</span><span>Kafka</span><span>PySpark</span><span>Unity Catalog</span></div>
-    <p class="evidence">Professional experience · Architecture summary; proprietary data and code are not published.</p>
-  </div>
-</main>
+  <span class="blog-tag">Reference architecture · Azure Databricks</span><h1>Designing a lakehouse for consistent analytics</h1><p class="article-meta">Mukesh Seerapu · Architecture study</p><div class="prose"><p><strong>Reference design:</strong> This is a researched architecture, not a claim of a completed employer implementation. It has not been execution-tested.</p><h2>The problem</h2><p>Duplicated point-to-point pipelines make it difficult to preserve history, reuse business logic and reconcile data consistently.</p><h2>Proposed architecture</h2><p>Azure Data Factory extracts source data into ADLS Gen2. Databricks jobs process Bronze, Silver and Gold Delta tables, governed through Unity Catalog. Databricks SQL provides query compute for analytical consumers. Where real-time requirements justify it, Event Hubs or Kafka with Structured Streaming can serve provisional metrics.</p><h2>Reliability by design</h2><p>Use immutable input manifests, stable event identifiers, deterministic MERGE logic, schema contracts, quality gates and explicit checkpoint boundaries. A successful job is not proof of business correctness: reconcile data before publication.</p><h2>Compare the alternatives</h2><p>My interactive guide compares this design with Talend, Azure + Snowflake and AWS, including migration trade-offs, orchestration and failure recovery.</p><a class="text-link" href="https://mukesh-seerapu-portfolio.vercel.app/blog/four-data-architectures">Explore the interactive architecture guide ↗</a><div class="tags"><span>Databricks</span><span>Delta Lake</span><span>ADF</span><span>ADLS Gen2</span><span>Unity Catalog</span></div></div></main>
 
 <footer class="site-footer"><div class="wrap footer-inner"><p>&copy; <span data-year>2026</span> Mukesh Seerapu &middot; Data Engineering &amp; Analytics</p><a href="../index.html">Home</a></div></footer>
 
