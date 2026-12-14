@@ -56,7 +56,7 @@ const PROJECTS = [
 ];
 
 const ARTICLES = [
-  {title:"One Business Problem, Four Data Architectures",excerpt:"Interactive comparison of Talend, Azure + Snowflake, Databricks and AWS, including trade-offs and production recovery.",date:"2026-12-01",tag:"Architecture · Interactive",url:"https://mukesh-seerapu-portfolio.vercel.app/blog/four-data-architectures"},
+  {title:"One Business Problem, Four Data Architectures",excerpt:"Interactive comparison of Talend, Azure + Snowflake, Databricks and AWS, including trade-offs and production recovery.",date:"2026-12-01",tag:"Architecture · Interactive",url:"articles/four-data-architectures.html"},
   {
     title: "Designing Slowly Changing Dimensions that survive an audit",
     excerpt:
