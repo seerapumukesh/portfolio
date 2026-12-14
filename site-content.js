@@ -66,3 +66,56 @@ window.PORTFOLIO_WORK = [
     evidence: 'Illustrative reference architecture · Not claimed as completed employer work.'
   }
 ];
+
+window.PORTFOLIO_WORK.push(...[
+  {
+    "id": "hotel",
+    "category": "engineering",
+    "label": "Hospitality · Distributed data",
+    "title": "Hotel booking and pricing analytics",
+    "summary": "Explore data processing for booking events, customer behavior and pricing datasets.",
+    "stack": [
+      "Spark SQL",
+      "PySpark",
+      "Kafka",
+      "Azure"
+    ],
+    "question": "How can booking and behavioral data support reliable operational and analytical workloads?",
+    "approach": "Build repeatable ingestion and distributed transformation workflows for booking, pricing and clickstream data, with quality checks.",
+    "result": "Supports consistent analytical datasets for downstream consumers.",
+    "evidence": "Professional experience · High-level OYO work summary; no proprietary datasets or measured results are published."
+  },
+  {
+    "id": "regulatory",
+    "category": "engineering",
+    "label": "Banking · Azure integration",
+    "title": "Financial and regulatory data preparation",
+    "summary": "Enterprise ingestion and reporting data at FHLB Des Moines.",
+    "stack": [
+      "Azure",
+      "SQL",
+      "ETL"
+    ],
+    "question": "How can financial reporting use consistently prepared source data?",
+    "approach": "Support source integration, SQL transformations, data preparation and reporting validation.",
+    "result": "Organized data for enterprise analytical use.",
+    "evidence": "Professional experience · High-level summary."
+  },
+  {
+    "id": "retail",
+    "category": "engineering",
+    "label": "Entrepreneurship · Product engineering",
+    "title": "Zmed — Retail inventory and order management",
+    "summary": "Co-founded Jhink and led engineering for a B2B retail SaaS product.",
+    "stack": [
+      "Python",
+      "Django",
+      "MySQL",
+      "REST APIs"
+    ],
+    "question": "How can retailers organize inventory and order workflows through a software product?",
+    "approach": "Design application interfaces, APIs and operational data structures; coordinate product engineering and delivery.",
+    "result": "Product development spanning application, data and engineering leadership.",
+    "evidence": "Professional experience · Co-founder and engineering lead; no unverified commercial outcomes are claimed."
+  }
+]);
