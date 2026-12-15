@@ -5,7 +5,7 @@ const presets={
 snow:{name:'Snowflake + dbt ELT',cloud:'azure',mode:'batch',stack:['sqlserver','adf','none-transport','adls','none-format','sql','dbt','snowflake','powerbi','adf-orch','dbt-tests','snow-governance','none-ai','terraform']},
 dbx:{name:'Databricks lakehouse',cloud:'azure',mode:'batch',stack:['sqlserver','adf','none-transport','adls','delta','databricks','pyspark','dbsql','powerbi','lakeflow-jobs','pytest','unity','mlflow','terraform']},
 aws:{name:'AWS warehouse',cloud:'aws',mode:'batch',stack:['postgres','dms','none-transport','s3','parquet','glue','pyspark','redshift','quicksight','stepfunctions','deequ','lakeformation','none-ai','cdk']},
-gcp:{name:'Google Cloud analytics',cloud:'gcp',mode:'batch',stack:['rest','python-ingest','none-transport','gcs','none-format','sql','dataform','bigquery','looker','workflows','dbt-tests','dataplex','none-ai','terraform']},
+gcp:{name:'Google Cloud analytics',cloud:'gcp',mode:'batch',stack:['rest','python-ingest','none-transport','gcs','none-format','sql','dataform','bigquery','looker','workflows','pytest','dataplex','none-ai','terraform']},
 fabric:{name:'Microsoft Fabric',cloud:'azure',mode:'batch',stack:['sqlserver','fabric-ingest','none-transport','onelake','delta','fabric-spark','pyspark','fabric-wh','powerbi','fabric-orch','pytest','purview','none-ai','bicep']},
 stream:{name:'Kafka + Flink real-time',cloud:'any',mode:'stream',stack:['postgres','debezium','kafka','s3','iceberg','flink','flink-sql','clickhouse','superset','airflow','pytest','openmetadata','none-ai','kubernetes']},
 open:{name:'Open Iceberg lakehouse',cloud:'aws',mode:'batch',stack:['postgres','airbyte','none-transport','s3','iceberg','spark','pyspark','trino-serve','superset','dagster','gx','polaris','none-ai','terraform']},
