@@ -1,0 +1,61 @@
+/* Pure decision model. No network calls, no invented vendor prices. */
+const LabEngine=(()=>{
+const volumes=[1,5,10,25,100,500,1000,10000,100000];
+const presets={bank:['azure-snow','db','bi','daily',4,'risk','regulated'],retail:['azure','events','stream','seconds',5,'scale','internal'],ai:['azure','file','ai','hourly',6,'scale','internal'],aws:['aws','db','bi','daily',4,'risk','regulated'],gcp:['gcp','api','bi','hourly',3,'simple','internal']};
+const profiles={
+talend:{name:'Talend + Snowflake',sub:'Preserve a mature ETL estate',why:'Retain functioning ingestion and warehouse investments when replacement has no proven benefit.',trade:'Licensing, Remote Engine operations and legacy logic maintenance.',cloud:'Azure',batch:'Talend Remote Engine',store:'Azure Blob Storage',process:'Snowflake SQL + dbt',serve:'Snowflake marts',orchestrator:'Talend Management Console',security:'Snowflake RBAC, masking and approved secret store',monitor:'TMC logs + Snowflake query/load history',cost:'Talend licensing, runtime VMs, Snowflake credits and blob storage.',docs:[['Snowflake batch loading','https://docs.snowflake.com/en/user-guide/data-load-overview']]},
+snow:{name:'Azure + Snowflake',sub:'Modernize ingestion; retain the warehouse',why:'Separates extraction and transformation while preserving existing Snowflake and SQL/dbt investments.',trade:'Coordinate asynchronous ingestion and transformation; cross-platform support and credits.',cloud:'Azure',batch:'Azure Data Factory',store:'ADLS Gen2',process:'Snowflake SQL + dbt',serve:'Snowflake marts',orchestrator:'ADF master pipeline → dbt job',security:'Entra ID, Key Vault, Snowflake RBAC and masking',monitor:'Azure Monitor + Snowflake load/query history',cost:'ADF activity and copy charges, ADLS, Snowflake credits, dbt and network costs.',docs:[['ADF Copy activity','https://learn.microsoft.com/en-us/azure/data-factory/copy-activity-overview'],['Snowflake Kafka connector','https://docs.snowflake.com/en/user-guide/kafka-connector/index']]},
+dbx:{name:'Azure Databricks Lakehouse',sub:'Unified distributed processing and analytics',why:'Spark and Delta support complex processing, lakehouse storage, streaming and ML workloads.',trade:'Compute sizing, data layout, runtime skills and operational ownership require investment.',cloud:'Azure',batch:'Azure Data Factory',store:'ADLS Gen2 / Delta',process:'Databricks PySpark / SQL',serve:'Databricks SQL / Gold Delta',orchestrator:'ADF → Lakeflow Jobs',security:'Entra ID, Key Vault, Unity Catalog grants and masks',monitor:'Azure Monitor + Lakeflow run logs / system tables',cost:'Job and SQL compute, DBUs where applicable, ADF, ADLS and stream transport.',docs:[['Azure Databricks reference architecture','https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/ingest-etl-stream-with-adb'],['ADF Databricks Job activity','https://learn.microsoft.com/en-us/azure/data-factory/transform-data-databricks-job']]},
+fabric:{name:'Microsoft Fabric',sub:'Microsoft-first analytics consolidation',why:'OneLake, Data Factory, lakehouse/warehouse and Power BI can simplify an analytics-first Microsoft estate.',trade:'Validate capacity utilization, connector support, governance and migration fit.',cloud:'Azure',batch:'Fabric Data Factory',store:'OneLake / Lakehouse',process:'Fabric notebooks / SQL',serve:'Fabric Warehouse / semantic model',orchestrator:'Fabric Data Factory pipelines',security:'Entra ID, workspace roles, item and semantic-model permissions',monitor:'Fabric monitoring hub + capacity metrics',cost:'Fabric capacity, storage, concurrency, connector and networking costs.',docs:[['Fabric Data Factory activities','https://learn.microsoft.com/en-us/fabric/data-factory/activity-overview']]},
+aws:{name:'AWS data platform',sub:'Cloud-aligned managed data services',why:'Uses the AWS ecosystem for ingestion, S3 data retention, distributed processing and Redshift analytics.',trade:'Multiple managed-service boundaries and IAM policies require integration testing.',cloud:'AWS',batch:'AWS Glue / scheduled ingestion',store:'Amazon S3',process:'AWS Glue / Redshift SQL',serve:'Amazon Redshift',orchestrator:'EventBridge → Step Functions',security:'IAM, KMS, Secrets Manager, Lake Formation and Redshift roles',monitor:'CloudWatch + Step Functions execution logs',cost:'DMS, Glue DPUs, S3, Redshift, networking and stream service charges.',docs:[['DMS supported targets','https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Introduction.Targets.html'],['DMS to S3','https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Target.S3.html']]},
+gcp:{name:'Google Cloud + BigQuery',sub:'Managed warehouse and Apache Beam processing',why:'BigQuery offers SQL analytics; Dataflow handles distributed batch and streaming transformations.',trade:'Query scan costs, source replication support and streaming window design need measurement.',cloud:'GCP',batch:'Cloud Run jobs / Dataflow',store:'Cloud Storage',process:'Dataflow / BigQuery SQL',serve:'BigQuery',orchestrator:'Cloud Scheduler → Workflows',security:'IAM, Secret Manager, CMEK where required, BigQuery policies',monitor:'Cloud Monitoring + Dataflow job metrics',cost:'BigQuery scan or capacity charges, Dataflow workers, storage, Datastream and Pub/Sub.',docs:[['Datastream to BigQuery template','https://docs.cloud.google.com/dataflow/docs/guides/templates/provided/datastream-to-bigquery']]}
+};
+const sourceNames={db:'Operational database',file:'Partner files / objects',api:'REST / SaaS API',events:'Application events'};
+function design(req){
+const near=req.fresh==='seconds'||req.fresh==='minutes'||req.work==='stream', event=req.source==='events', live=near||event;
+const scores=Object.fromEntries(Object.keys(profiles).map(k=>[k,0]));const add=(ids,v)=>ids.forEach(k=>scores[k]+=v);
+if(req.estate==='azure-snow'){add(['snow'],8);add(['dbx','fabric'],2)}
+if(req.estate==='legacy'){add(['talend'],8);add(['snow'],6)}
+if(req.estate==='azure')add(['snow','dbx','fabric'],7);
+if(req.estate==='aws')add(['aws'],18);
+if(req.estate==='gcp')add(['gcp'],18);
+if(req.work==='bi')add(['snow','fabric','aws','gcp','talend'],4);
+if(req.work==='spark'||req.work==='ai') {add(['dbx'],9);add(['aws','gcp'],5);add(['fabric'],3)}
+if(live){add(['dbx','aws','gcp'],6);add(['snow'],1);add(['talend','fabric'],-12)}
+if(req.priority==='risk'){if(req.estate==='legacy')add(['talend'],7);if(req.estate==='azure-snow')add(['snow'],6)}
+if(req.priority==='simple'){add(['fabric','gcp'],4);add(['talend'],-3)}
+if(req.priority==='scale')add(['dbx','aws','gcp'],3);
+if(req.priority==='cost'&&req.work==='bi'){add(['snow','fabric','gcp'],1)} // no cheapest claim
+if(req.volume>=1000&&req.work!=='bi')add(['dbx','aws','gcp'],2);
+const ranked=Object.keys(scores).sort((a,b)=>scores[b]-scores[a]);const id=ranked[0],p=profiles[id];
+const nodes=[{name:sourceNames[req.source],role:'SOURCE',detail:req.source==='db'?'Capture a stable change boundary and deletes where supported.':req.source==='api'?'Handle pagination, rate limits, retries and incremental cursors.':req.source==='file'?'Validate manifests, checksums and schema before processing.':'Preserve event IDs, keys, source sequence and event timestamps.'}];
+let ingest=p.batch,store=p.store,process=p.process,serve=p.serve,orchestrator=p.orchestrator;
+if(req.source==='db'&&id==='aws')ingest='AWS DMS (supported CDC source)';
+if(req.source==='db'&&id==='gcp')ingest='Datastream (supported source)';
+if(req.source==='api'&&id==='aws')ingest='Lambda / ECS scheduled extractor';
+if(req.source==='file'&&id==='aws')ingest='S3 / Transfer Family';
+if(req.source==='api'&&id==='gcp')ingest='Cloud Run scheduled extractor';
+if(req.source==='file'&&id==='gcp')ingest='Cloud Storage transfer / upload';
+if(live){
+ if(id==='dbx'){ingest=req.source==='db'?'CDC publisher → Event Hubs':req.source==='events'?'Event Hubs / Kafka':'File/API collector → Event Hubs';store='Durable stream + ADLS archive';process='Spark Structured Streaming → Delta';serve='Gold Delta / Databricks SQL';orchestrator='Lakeflow continuous job + separate batch reconciliation'}
+ else if(id==='aws'){ingest=req.source==='db'?'DMS → Kinesis (supported source)':req.source==='events'?'Kinesis Data Streams':'Collector → Kinesis';store='Kinesis + Firehose archive to S3';process='Managed Service for Apache Flink';serve='Kinesis → Redshift streaming ingestion';orchestrator='Continuous stream jobs + Step Functions reconciliation'}
+ else if(id==='gcp'){ingest=req.source==='db'?'Datastream → GCS notifications':req.source==='events'?'Pub/Sub':'Collector → Pub/Sub';store=req.source==='db'?'GCS CDC archive':'Pub/Sub + GCS archive';process='Dataflow / Apache Beam';serve='BigQuery Storage Write API';orchestrator='Continuous Dataflow + Workflows reconciliation'}
+ else if(id==='snow'){ingest='CDC/event publisher → Kafka';store='Kafka + durable raw archive';process='Snowflake Kafka connector → RAW';serve='Snowflake curated tables';orchestrator='Continuous ingestion + scheduled/incremental SQL transformations'}
+ }
+nodes.push({name:ingest,role:'INGEST',detail:live?'Ingestion and transport are continuous or micro-batched; measure lag and source guarantees.':'Extract the selected scope. Assign immutable batch ID and record source offset or manifest.'},{name:store,role:'RETAIN',detail:live?'Keep replayable history; archive is a parallel branch where applicable, not necessarily in the query path.':'Raw landing is immutable within retention. Validate before starting downstream work.'},{name:process,role:'TRANSFORM',detail:live?'Apply event-time rules, deduplication, sequence-aware changes and durable state.':'Apply deterministic transformations, data contracts, quality gates and conformed models.'},{name:serve,role:'SERVE',detail:'Expose approved datasets; distinguish compute from storage. Publish after quality gates.'},{name:req.work==='ai'?'ML / AI consumers':'BI / analytical consumers',role:'CONSUME',detail:req.work==='ai'?'Use governed feature or retrieval datasets, evaluation and access controls.':'Choose import refresh or direct query based on freshness and concurrency.'});
+const warnings=[];
+if(near&&['file','api'].includes(req.source))warnings.push('Seconds/minutes freshness is conditional on upstream delivery or API limits. A stream bus cannot make a slow source real-time.');
+if(req.fresh==='seconds')warnings.push('Seconds-level SLA needs measured end-to-end latency; warehouse refresh and imported BI reports may not meet it.');
+if(req.source==='db')warnings.push('Verify supported log-based CDC, permissions, ordering and delete semantics; timestamps alone may miss deletes.');
+if(event&&req.fresh==='daily')warnings.push('Event streams still require continuous capture or durable buffering, even if reporting is daily.');
+if(req.estate==='legacy'&&id!=='talend')warnings.push('Migrate in waves; retain stable jobs until a validated cutover.');
+if(req.volume>=1000)warnings.push('At this volume, benchmark peak throughput, partition/file layout, skew, concurrency and recovery rather than selecting a service by size alone.');
+if(req.priority==='cost')warnings.push('Cost is not ranked without actual workload and price measurements; use the estimator and a benchmark.');
+if(req.estate==='open')warnings.push('No cloud preference is a starting assumption; verify network locality, team skills, compliance and procurement.');
+if(req.security==='regulated')warnings.push('Validate data residency, private connectivity, encryption, retention, access reviews and audit evidence with security owners.');
+if((req.estate==='aws'&&id!=='aws')||(req.estate==='gcp'&&id!=='gcp'))warnings.push('Cross-cloud movement introduces egress, access and operational risks.');
+return {id,p,nodes,ranked,live,orchestrator,warnings,scores,req};
+}
+function cost(req,inputs){const stored=req.volume*inputs.retention*inputs.factor+inputs.curated;const storage=stored*inputs.storageRate,compute=inputs.hours*inputs.computeRate;return {stored,storage,compute,total:storage+compute+inputs.ingest+inputs.other}}
+return {volumes,presets,profiles,design,cost};
+})();
