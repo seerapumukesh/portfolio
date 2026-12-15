@@ -13,9 +13,10 @@ rag:{name:'Document retrieval / RAG',cloud:'any',mode:'batch',stack:['files','py
 };
 // Source order follows TechCatalog.order; presets are named stacks.
 function preset(id){const p=presets[id];return {cloud:p.cloud,mode:p.mode,stack:Object.fromEntries(order.map((l,i)=>[l,p.stack[i]]))}}
-function validate(config){const {cloud,mode,stack}=config;const selected=Object.fromEntries(order.map(k=>[k,byId[stack[k]]]));const issues=[];const emit=(severity,layer,message)=>issues.push({severity,layer,message});
-for(const l of order){if(!selected[l]||selected[l].layer!==l)emit('error',l,'Choose a technology in this layer.')}
-if(issues.length)return issues;
+function validate(config){const {cloud,mode,stack}=config;const optional={transport:'none-transport',format:'none-format',transform:'none-transform',orchestration:'none-orch',quality:'none-quality',governance:'none-gov',ai:'none-ai',infra:'managed-infra'};
+const selected=Object.fromEntries(order.map(k=>[k,byId[stack[k]||optional[k]]]));const issues=[];const emit=(severity,layer,message)=>issues.push({severity,layer,message});
+for(const l of order){if(!selected[l]||selected[l].layer!==l)emit('error',l,'This required layer is empty or invalid. Select a technology or an explicit supported no-component option.');else if(!stack[l]&&optional[l]&&['orchestration','governance','infra'].includes(l))emit('warning',l,'No component selected. Document how this responsibility will be handled by the platform or another service.');}
+if(issues.some(x=>x.severity==='error')){emit('info','governance','Complete missing required layers to resume integration checks.');return issues;}
 const {source:s,ingest:i,transport:t,storage:d,format:f,compute:c,transform:m,serving:w,consumer:b,orchestration:o,quality:q,governance:g,ai:a,infra:n}=selected;
 const has=(x,v)=>x.tags.includes(v);
 if(!s.tags.some(tag=>i.tags.includes(tag)))emit('error','ingest',i.name+' is not modeled for this source type. Select a supported connector or a custom extraction path.');
