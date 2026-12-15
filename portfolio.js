@@ -23,3 +23,6 @@ if (toggle && navigation) {
 }
 document.querySelectorAll('[data-year]').forEach(item => { item.textContent = new Date().getFullYear(); });
 
+
+// Keep the Lab discoverable on both listing and detail pages.
+(() => { const nav=document.getElementById('primary-nav'); if(!nav||nav.querySelector('a[href="/lab.html"]'))return; const link=document.createElement('a');link.href='/lab.html';link.textContent='Lab';const contact=Array.from(nav.querySelectorAll('a')).find(a=>a.getAttribute('href')==='/contact.html');nav.insertBefore(link,contact||null);})();
