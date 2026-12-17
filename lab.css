@@ -104,3 +104,10 @@
 @media(max-width:580px){#production{grid-template-columns:1fr}.lab-sim-controls{align-items:stretch;flex-direction:column}.lab-sim-controls .lab-field{max-width:none}.lab-sim-controls .lab-action{align-self:flex-start}.lab-sim{grid-template-columns:1fr;justify-items:stretch}.lab-sim .lab-sim-stage{min-height:0;display:grid;grid-template-columns:25px minmax(0,1fr) auto;gap:9px;text-align:left;padding:10px 13px}.lab-sim .lab-sim-icon,.lab-sim .lab-sim-status{margin:0}.lab-sim .lab-sim-link{width:2px;height:17px;justify-self:center}.lab-sim-link[data-signal=active] i{top:0;left:-1.5px;animation-name:lab-recovery-flow-v}@keyframes lab-recovery-flow-v{to{transform:translateY(13px)}}.lab-cost-grid{grid-template-columns:1fr 1fr;gap:14px 10px}.lab-comparison th,.lab-comparison td{padding:8px 5px;font-size:11px}.lab-cost-layout{gap:15px}}
 @media(max-width:360px){.lab-cost-grid{grid-template-columns:1fr}.lab-sim-stage strong{font-size:12px}.lab-cost-result{padding:11px}}
 @media(prefers-reduced-motion:reduce){.lab-sim-link i,.lab-total{animation:none}}
+
+/* Keep scenario buttons aligned without orphaned cards, and give mobile fields space. */
+.lab-presets{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));align-items:stretch;gap:8px}
+.lab-presets>span{grid-column:1/-1;margin:0 0 1px}
+.lab-presets button{min-width:0;padding:9px 8px;line-height:1.35;min-height:42px;overflow-wrap:anywhere}
+@media(max-width:1150px){.lab-presets{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.lab-presets{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-config form{grid-template-columns:1fr}}

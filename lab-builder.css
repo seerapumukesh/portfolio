@@ -19,3 +19,4 @@
 .catalog-card{border-radius:5px}
 .catalog-card-actions button[data-action=remove]{color:#8e3022}
 .catalog-filters input[type=search]{border-radius:2px}
+.builder-export h2{font-size:23px;margin-top:6px}
