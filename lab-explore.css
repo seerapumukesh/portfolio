@@ -98,3 +98,23 @@
 @media(prefers-reduced-motion:reduce){.explore-page *, .explore-page *:before,.explore-page *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 .scene.lineage-mode .route[data-state=done]{border-top-width:3px;color:#245a4c;border-color:#245a4c}
 .scene.lineage-mode .station[data-state=done] .station-title{box-shadow:inset 0 -2px #4e826a}
+/* Keep playback and the complete architecture comfortably within a desktop viewport. */
+@media(min-width:1101px) and (max-height:1050px){
+ .explore-wrap{padding-top:20px}
+ .explore-heading{margin-bottom:16px;gap:20px}
+ .explore-heading h1{font-size:46px;margin-bottom:7px}
+ .explore-heading .eyebrow{margin-bottom:5px}
+ .explore-heading p:last-child{font-size:14px;max-width:720px}
+ .explore-config{padding:10px 0 13px}
+ .canvas-top{padding:12px 18px}
+ .canvas-top h2{font-size:22px}
+ .scene-viewport,.scene,.pipeline-map{min-height:376px}
+ .pipeline-map{grid-template-rows:repeat(2,minmax(174px,1fr));padding:10px 8px;gap:8px 15px}
+ .station-art{width:min(132px,90%)}
+ .station-title{font-size:13px}
+ .playback{padding:10px 15px 11px}
+ .playback-actions{margin-top:9px}
+ .inspector-heading{padding:14px 16px 12px}
+ .stage-detail{padding:10px 15px 12px;min-height:195px}
+ .inspector-controls{padding:12px 15px}
+}
